@@ -2,6 +2,7 @@
 
 **Version:** preview (subprotocol `rally.preview`), 2026-12-13.
 **Status:** a draft. It changes as Ame, its first user, is built; nothing here is stable yet, and a preview peer talks only to a peer of the same preview.
+**Licence:** [CC BY 4.0](LICENSE).
 
 Rally is a way for two programs to call each other's methods over one WebSocket.
 One side opens the connection and proves who it is; after that both sides are equal: each serves the methods it has announced, and each may call the methods the other has announced.
@@ -27,11 +28,13 @@ client                                          server
   | <------------------------------ 101, the same |
   | Hello: services the client serves ----------> |
   | <------------- Hello: services the server serves
-  | Request /notes.v1.NoteService/Save ---------> |
-  | <------------- Request /notes.v1.ClientService/Refresh
-  | Response to Refresh ------------------------> |
-  | <------------------------- Response to Save   |
+  | Request /notes.v1.NoteService/Share --------> |
+  | <------------- Request /notes.v1.DeviceService/Confirm
+  | Response to Confirm ------------------------> |
+  | <------------------------ Response to Share   |
 ```
+
+The whole connection of this app, frame by frame, with queries, commands, a cancel, a deadline and a retry: [example.md](example.md).
 
 ## 3. Contract
 
@@ -86,7 +89,7 @@ The client is authenticated before the connection becomes a WebSocket; Rally doe
 3. a peer MUST NOT send a request before it has received the other's `hello`. Any frame other than `hello` that comes first: close with `1002`
 
 `Hello` says:
-- `services` - the fully qualified names of the services this peer serves on this connection, e.g. `notes.v1.ClientService`. A peer that serves nothing sends an empty list
+- `services` - the fully qualified names of the services this peer serves on this connection, e.g. `notes.v1.DeviceService`. A peer that serves nothing sends an empty list
 - `max_frame_bytes` - the largest frame this peer accepts; 0 means the default, 16 MiB
 - `max_concurrent_calls` - how many requests from the other peer may wait for a response at once; 0 means the default, 64
 - `metadata` - anything the application needs at the start, as metadata (section 6.3): a version of the program, a cursor to resume from. Rally does not read it

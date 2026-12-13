@@ -11,5 +11,7 @@ Two programs call each other's methods over one WebSocket.
 | File | What |
 |---|---|
 | [spec.md](spec.md) | the specification, with the schema of the frames |
+| [example.md](example.md) | one connection of a notes app, frame by frame: queries, commands, a call from the server to the client, a cancel, a deadline, a retry |
+| [LICENSE](LICENSE) | the licence |
 
-Licence: not chosen yet.
+Licence: [Creative Commons Attribution 4.0 International](LICENSE) (CC BY 4.0).
